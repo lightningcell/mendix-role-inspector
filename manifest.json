@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Role Inspector",
+  "version": "1.0.0",
+  "description": "Web sayfalarında kullanıcı rollerini görüntüler",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Role Inspector"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "icons": {
+
+  }
+}

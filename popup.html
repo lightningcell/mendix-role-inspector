@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mendix Role Inspector</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>
+        <img src="icons/icon32.png" alt="Role Inspector" class="logo">
+        Role Inspector
+      </h1>
+    </header>
+    
+    <main>
+      <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Rol bilgisi kontrol ediliyor...</p>
+      </div>
+
+      <div id="error" class="error hidden">
+        <div class="error-icon">⚠️</div>
+        <p id="error-message"></p>
+      </div>
+
+      <div id="mendix-info" class="hidden">
+        <div class="roles-section">
+          <h3>Kullanıcı Rolleri</h3>
+          <div id="roles-container">
+            <!-- Roller buraya dinamik olarak eklenecek -->
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <button id="refresh-btn" class="refresh-btn">🔄 Yenile</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
