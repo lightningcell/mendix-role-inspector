@@ -122,6 +122,73 @@ main {
   margin-right: 8px;
 }
 
+/* Arama kutusu stilleri */
+.search-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+#role-search {
+  width: 100%;
+  padding: 12px 16px 12px 44px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  outline: none;
+  transition: all 0.3s ease;
+  background: #f8f9fa;
+}
+
+#role-search:focus {
+  border-color: #0052cc;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(0, 82, 204, 0.1);
+}
+
+#role-search::placeholder {
+  color: #6c757d;
+  font-style: italic;
+}
+
+.search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #6c757d;
+  font-size: 16px;
+  pointer-events: none;
+  transition: color 0.3s ease;
+}
+
+#role-search:focus + .search-icon {
+  color: #0052cc;
+}
+
+/* Arama sonuçları */
+.role-tag.hidden {
+  display: none !important;
+}
+
+.no-search-results {
+  text-align: center;
+  color: #6c757d;
+  font-style: italic;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+  margin-top: 10px;
+}
+
+.search-stats {
+  font-size: 12px;
+  color: #6c757d;
+  margin-bottom: 10px;
+  text-align: right;
+}
+
 .info-item {
   display: flex;
   align-items: center;
@@ -174,6 +241,15 @@ main {
 .role-tag::before {
   content: "🔐";
   font-size: 10px;
+}
+
+/* Arama vurgulaması */
+.role-tag mark {
+  background-color: #ffeb3b !important;
+  color: #333 !important;
+  padding: 1px 2px;
+  border-radius: 2px;
+  font-weight: bold;
 }
 
 .no-roles {
