@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mendix Role Inspector</title>
+  <title data-i18n="roleInspector">Role Inspector</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
@@ -11,14 +11,20 @@
     <header>
       <h1>
         <img src="icons/icon32.png" alt="Role Inspector" class="logo">
-        Role Inspector
+        <span data-i18n="roleInspector">Role Inspector</span>
       </h1>
+      <div class="language-selector">
+        <select id="language-select" title="Language / Dil">
+          <option value="en">English</option>
+          <option value="tr">Türkçe</option>
+        </select>
+      </div>
     </header>
     
     <main>
       <div id="loading" class="loading">
         <div class="spinner"></div>
-        <p>Rol bilgisi kontrol ediliyor...</p>
+        <p data-i18n="checkingRoleInfo">Checking role information...</p>
       </div>
 
       <div id="error" class="error hidden">
@@ -28,9 +34,9 @@
 
       <div id="mendix-info" class="hidden">
         <div class="roles-section">
-          <h3>Kullanıcı Rolleri</h3>
+          <h3 data-i18n="userRoles">User Roles</h3>
           <div class="search-container">
-            <input type="text" id="role-search" placeholder="Rol ara..." />
+            <input type="text" id="role-search" data-i18n-placeholder="searchRole" placeholder="Search roles..." />
             <div class="search-icon">🔍</div>
           </div>
           <div id="roles-container">
@@ -41,10 +47,14 @@
     </main>
 
     <footer>
-      <button id="refresh-btn" class="refresh-btn">🔄 Yenile</button>
+      <button id="refresh-btn" class="refresh-btn">
+        🔄 <span data-i18n="refresh">Refresh</span>
+      </button>
     </footer>
   </div>
 
+  <script src="language-manager.js"></script>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

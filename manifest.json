@@ -1,15 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "Role Inspector",
+  "name": "__MSG_extensionName__",
   "version": "1.0.0",
-  "description": "Web sayfalarında kullanıcı rollerini görüntüler",
+  "description": "__MSG_extensionDescription__",
+  "default_locale": "en",
   "permissions": [
     "activeTab",
-    "scripting"
+    "scripting",
+    "storage"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Role Inspector"
+    "default_title": "__MSG_extensionName__"
   },
   "content_scripts": [
     {
@@ -18,7 +20,16 @@
       "run_at": "document_end"
     }
   ],
+  "web_accessible_resources": [
+    {
+      "resources": ["_locales/*/messages.json"],
+      "matches": ["<all_urls>"]
+    }
+  ],
   "icons": {
-
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
   }
 }

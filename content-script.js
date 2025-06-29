@@ -18,11 +18,12 @@ function getRoleInfo() {
     }
 
     if (info.roles.length === 0) {
-      info.error = "Rol bilgisi bulunamadı";
+      info.error = chrome.i18n ? chrome.i18n.getMessage('roleNotFound') : "Role information not found";
     }
 
   } catch (error) {
-    info.error = `Hata: ${error.message}`;
+    const errorMsg = chrome.i18n ? chrome.i18n.getMessage('error') : "Error";
+    info.error = `${errorMsg}: ${error.message}`;
   }
 
   return info;

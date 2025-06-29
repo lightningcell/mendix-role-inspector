@@ -1,0 +1,66 @@
+{
+  "extensionName": {
+    "message": "Role Inspector",
+    "description": "Extension name"
+  },
+  "extensionDescription": {
+    "message": "Displays user roles on web pages",
+    "description": "Extension description"
+  },
+  "roleInspector": {
+    "message": "Role Inspector",
+    "description": "Main title"
+  },
+  "checkingRoleInfo": {
+    "message": "Checking role information...",
+    "description": "Loading message"
+  },
+  "userRoles": {
+    "message": "User Roles",
+    "description": "Roles section title"
+  },
+  "searchRole": {
+    "message": "Search roles...",
+    "description": "Search placeholder text"
+  },
+  "refresh": {
+    "message": "Refresh",
+    "description": "Refresh button"
+  },
+  "roleNotFound": {
+    "message": "Role information not found",
+    "description": "Message when no role is found"
+  },
+  "error": {
+    "message": "Error",
+    "description": "Error word"
+  },
+  "communicationError": {
+    "message": "Unable to communicate with the page. Please refresh the page.",
+    "description": "Communication error message"
+  },
+  "roleInfoNotReceived": {
+    "message": "Role information could not be retrieved. Please refresh the page.",
+    "description": "Role info retrieval error"
+  },
+  "activeTabNotFound": {
+    "message": "Active tab not found.",
+    "description": "Active tab not found error"
+  },
+  "noRolesFound": {
+    "message": "No user roles found",
+    "description": "Message when no roles are found"
+  },
+  "noSearchResults": {
+    "message": "No roles found matching \"$1\"",
+    "description": "Message when search returns no results"
+  },
+  "searchStats": {
+    "message": "Showing $1 / $2 roles",
+    "description": "Search statistics"
+  },
+  "role": {
+    "message": "Role",
+    "description": "Role word"
+  }
+}

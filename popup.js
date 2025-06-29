@@ -1,6 +1,12 @@
 // Mendix Role Inspector Popup Script
 
-document.addEventListener('DOMContentLoaded', function() {
+document.addEventListener('DOMContentLoaded', async function() {
+  // Preload messages for better performance
+  await I18n.preloadMessages();
+  
+  // Initialize internationalization
+  initializeI18n();
+  
   const loadingDiv = document.getElementById('loading');
   const errorDiv = document.getElementById('error');
   const errorMessage = document.getElementById('error-message');
@@ -11,6 +17,85 @@ document.addEventListener('DOMContentLoaded', function() {
 
   let allRoles = [];
   let filteredRoles = [];
+
+  // Initialize internationalization
+  function initializeI18n() {
+    // Set document language
+    document.documentElement.lang = I18n.getCurrentLanguage();
+    
+    // Set RTL direction if needed
+    if (I18n.isRTL()) {
+      document.documentElement.dir = 'rtl';
+    }
+    
+    // Localize all elements with data-i18n attribute
+    document.querySelectorAll('[data-i18n]').forEach(element => {
+      const key = element.getAttribute('data-i18n');
+      element.textContent = __(key);
+    });
+    
+    // Localize placeholder attributes
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
+      const key = element.getAttribute('data-i18n-placeholder');
+      element.placeholder = __(key);
+    });
+    
+    // Localize title attributes
+    document.querySelectorAll('[data-i18n-title]').forEach(element => {
+      const key = element.getAttribute('data-i18n-title');
+      element.title = __(key);
+    });
+
+    // Initialize language selector
+    initializeLanguageSelector();
+  }
+
+  async function initializeLanguageSelector() {
+    const languageSelect = document.getElementById('language-select');
+    
+    // Wait for language manager to be available
+    let attempts = 0;
+    while (!window.languageManager && attempts < 10) {
+      await new Promise(resolve => setTimeout(resolve, 10));
+      attempts++;
+    }
+    
+    if (!window.languageManager) {
+      console.error('Language manager not available after waiting');
+      return;
+    }
+    
+    // Load stored language preference
+    await window.languageManager.loadStoredLanguage();
+    
+    // Set current language in selector
+    languageSelect.value = window.languageManager.currentLanguage;
+    
+    // Add event listener for language changes
+    languageSelect.addEventListener('change', handleLanguageChange);
+  }
+
+  async function handleLanguageChange(event) {
+    const newLanguage = event.target.value;
+    
+    if (!window.languageManager) {
+      console.error('Language manager not available');
+      return;
+    }
+    
+    if (window.languageManager.setLanguage(newLanguage)) {
+      // Preload messages for new language
+      await I18n.preloadMessages();
+      
+      // Re-initialize internationalization with new language
+      initializeI18n();
+      
+      // Reload role info to update any displayed messages
+      if (allRoles.length > 0) {
+        displayFilteredRoles();
+      }
+    }
+  }
 
   refreshBtn.addEventListener('click', function() {
     loadRoleInfo();
@@ -43,7 +128,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (roleSearch.value.trim() !== '') {
       const statsDiv = document.createElement('div');
       statsDiv.className = 'search-stats';
-      statsDiv.textContent = `${filteredRoles.length} / ${allRoles.length} rol gösteriliyor`;
+      statsDiv.textContent = __('searchStats', filteredRoles.length.toString(), allRoles.length.toString());
       rolesContainer.parentNode.insertBefore(statsDiv, rolesContainer);
     }
   }
@@ -55,18 +140,18 @@ document.addEventListener('DOMContentLoaded', function() {
       if (tabs[0]) {
         chrome.tabs.sendMessage(tabs[0].id, {type: 'GET_ROLE_INFO'}, function(response) {
           if (chrome.runtime.lastError) {
-            showError('Sayfa ile iletişim kurulamadı. Lütfen sayfayı yenileyin.');
+            showError(__('communicationError'));
             return;
           }
           
           if (response) {
             displayRoleInfo(response);
           } else {
-            showError('Rol bilgisi alınamadı. Lütfen sayfayı yenileyin.');
+            showError(__('roleInfoNotReceived'));
           }
         });
       } else {
-        showError('Aktif tab bulunamadı.');
+        showError(__('activeTabNotFound'));
       }
     });
   }
@@ -119,7 +204,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (!allRoles || allRoles.length === 0) {
       const noRolesDiv = document.createElement('div');
       noRolesDiv.className = 'no-roles';
-      noRolesDiv.textContent = 'Kullanıcı rolü bulunamadı';
+      noRolesDiv.textContent = __('noRolesFound');
       rolesContainer.appendChild(noRolesDiv);
       return;
     }
@@ -127,7 +212,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (filteredRoles.length === 0) {
       const noResultsDiv = document.createElement('div');
       noResultsDiv.className = 'no-search-results';
-      noResultsDiv.textContent = `"${roleSearch.value}" ile eşleşen rol bulunamadı`;
+      noResultsDiv.textContent = __('noSearchResults', roleSearch.value);
       rolesContainer.appendChild(noResultsDiv);
       updateSearchStats();
       return;
@@ -137,7 +222,7 @@ document.addEventListener('DOMContentLoaded', function() {
       const roleTag = document.createElement('div');
       roleTag.className = 'role-tag';
       roleTag.textContent = role.toUpperCase();
-      roleTag.title = `Rol: ${role}`;
+      roleTag.title = __('role') + `: ${role}`;
       
       if (roleSearch.value.trim() !== '') {
         highlightSearchTerm(roleTag, role, roleSearch.value.trim());

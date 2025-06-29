@@ -1,0 +1,66 @@
+{
+  "extensionName": {
+    "message": "Role Inspector",
+    "description": "Extension adı"
+  },
+  "extensionDescription": {
+    "message": "Web sayfalarında kullanıcı rollerini görüntüler",
+    "description": "Extension açıklaması"
+  },
+  "roleInspector": {
+    "message": "Role Inspector",
+    "description": "Ana başlık"
+  },
+  "checkingRoleInfo": {
+    "message": "Rol bilgisi kontrol ediliyor...",
+    "description": "Yükleme mesajı"
+  },
+  "userRoles": {
+    "message": "Kullanıcı Rolleri",
+    "description": "Roller bölüm başlığı"
+  },
+  "searchRole": {
+    "message": "Rol ara...",
+    "description": "Arama placeholder metni"
+  },
+  "refresh": {
+    "message": "Yenile",
+    "description": "Yenile butonu"
+  },
+  "roleNotFound": {
+    "message": "Rol bilgisi bulunamadı",
+    "description": "Rol bulunamadığında gösterilen mesaj"
+  },
+  "error": {
+    "message": "Hata",
+    "description": "Hata kelimesi"
+  },
+  "communicationError": {
+    "message": "Sayfa ile iletişim kurulamadı. Lütfen sayfayı yenileyin.",
+    "description": "İletişim hatası mesajı"
+  },
+  "roleInfoNotReceived": {
+    "message": "Rol bilgisi alınamadı. Lütfen sayfayı yenileyin.",
+    "description": "Rol bilgisi alınamama hatası"
+  },
+  "activeTabNotFound": {
+    "message": "Aktif tab bulunamadı.",
+    "description": "Aktif tab bulunamama hatası"
+  },
+  "noRolesFound": {
+    "message": "Kullanıcı rolü bulunamadı",
+    "description": "Rol bulunamadığında gösterilen mesaj"
+  },
+  "noSearchResults": {
+    "message": "\"$1\" ile eşleşen rol bulunamadı",
+    "description": "Arama sonucu bulunamadığında gösterilen mesaj"
+  },
+  "searchStats": {
+    "message": "$1 / $2 rol gösteriliyor",
+    "description": "Arama istatistikleri"
+  },
+  "role": {
+    "message": "Rol",
+    "description": "Rol kelimesi"
+  }
+}

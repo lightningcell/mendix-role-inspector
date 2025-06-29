@@ -28,6 +28,9 @@ header {
   background: linear-gradient(135deg, #0052cc 0%, #2684ff 100%);
   color: white;
   padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 header h1 {
@@ -44,6 +47,37 @@ header h1 {
   background: white;
   border-radius: 4px;
   padding: 2px;
+}
+
+.language-selector {
+  margin-left: auto;
+}
+
+.language-selector select {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 6px;
+  color: white;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.language-selector select:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.language-selector select:focus {
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.2);
+}
+
+.language-selector option {
+  background: #333;
+  color: white;
+  padding: 8px;
 }
 
 main {
