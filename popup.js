@@ -14,9 +14,11 @@ document.addEventListener('DOMContentLoaded', async function() {
   const rolesContainer = document.getElementById('roles-container');
   const refreshBtn = document.getElementById('refresh-btn');
   const roleSearch = document.getElementById('role-search');
+  const pageInfoContainer = document.getElementById('page-info-container');
 
   let allRoles = [];
   let filteredRoles = [];
+  let pageInfo = null;
 
   // Initialize internationalization
   function initializeI18n() {
@@ -48,6 +50,9 @@ document.addEventListener('DOMContentLoaded', async function() {
 
     // Initialize language selector
     initializeLanguageSelector();
+    
+    // Initialize tabs
+    initializeTabs();
   }
 
   async function initializeLanguageSelector() {
@@ -94,7 +99,32 @@ document.addEventListener('DOMContentLoaded', async function() {
       if (allRoles.length > 0) {
         displayFilteredRoles();
       }
+      
+      // Reload page info to update any displayed messages
+      if (pageInfo) {
+        displayPageInfo(pageInfo);
+      }
     }
+  }
+
+  // Tab switching functionality
+  function initializeTabs() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const tabContents = document.querySelectorAll('.tab-content');
+
+    tabButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        const targetTab = this.getAttribute('data-tab');
+        
+        // Remove active class from all buttons and contents
+        tabButtons.forEach(btn => btn.classList.remove('active'));
+        tabContents.forEach(content => content.classList.remove('active'));
+        
+        // Add active class to clicked button and corresponding content
+        this.classList.add('active');
+        document.getElementById(targetTab + '-tab').classList.add('active');
+      });
+    });
   }
 
   refreshBtn.addEventListener('click', function() {
@@ -186,10 +216,62 @@ document.addEventListener('DOMContentLoaded', async function() {
     filteredRoles = [...allRoles];
     displayFilteredRoles();
 
+    // Handle page information if available
+    if (info.pageInfo) {
+      pageInfo = info.pageInfo;
+      displayPageInfo(pageInfo);
+    }
+
     mendixInfoDiv.classList.remove('hidden');
     
     if (allRoles.length > 0) {
       setTimeout(() => roleSearch.focus(), 100);
+    }
+  }
+
+  function displayPageInfo(info) {
+    pageInfoContainer.innerHTML = '';
+
+    if (!info || (!info.page && !info.module)) {
+      const noPageInfoDiv = document.createElement('div');
+      noPageInfoDiv.className = 'no-page-info';
+      noPageInfoDiv.textContent = __('noPageInfo');
+      pageInfoContainer.appendChild(noPageInfoDiv);
+      return;
+    }
+
+    if (info.page) {
+      const pageItem = document.createElement('div');
+      pageItem.className = 'page-info-item';
+      
+      const pageLabel = document.createElement('div');
+      pageLabel.className = 'page-info-label';
+      pageLabel.textContent = __('currentPage');
+      
+      const pageValue = document.createElement('div');
+      pageValue.className = 'page-info-value';
+      pageValue.textContent = info.page;
+      
+      pageItem.appendChild(pageLabel);
+      pageItem.appendChild(pageValue);
+      pageInfoContainer.appendChild(pageItem);
+    }
+
+    if (info.module) {
+      const moduleItem = document.createElement('div');
+      moduleItem.className = 'page-info-item';
+      
+      const moduleLabel = document.createElement('div');
+      moduleLabel.className = 'page-info-label';
+      moduleLabel.textContent = __('module');
+      
+      const moduleValue = document.createElement('div');
+      moduleValue.className = 'page-info-value';
+      moduleValue.textContent = info.module;
+      
+      moduleItem.appendChild(moduleLabel);
+      moduleItem.appendChild(moduleValue);
+      pageInfoContainer.appendChild(moduleItem);
     }
   }
 

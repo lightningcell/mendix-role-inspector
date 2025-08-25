@@ -137,7 +137,7 @@ main {
   margin-bottom: 24px;
 }
 
-.info-section h3, .roles-section h3 {
+.info-section h3, .roles-section h3, .pages-section h3 {
   font-size: 16px;
   font-weight: 600;
   color: #0052cc;
@@ -154,6 +154,56 @@ main {
 .roles-section h3::before {
   content: "👤";
   margin-right: 8px;
+}
+
+.pages-section h3::before {
+  content: "📄";
+  margin-right: 8px;
+}
+
+/* Tab Navigation Styles */
+.tab-navigation {
+  display: flex;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  padding: 4px;
+}
+
+.tab-button {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: #6c757d;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.tab-button:hover {
+  background: rgba(0, 82, 204, 0.1);
+  color: #0052cc;
+}
+
+.tab-button.active {
+  background: #0052cc;
+  color: white;
+  box-shadow: 0 2px 8px rgba(0, 82, 204, 0.2);
+}
+
+.tab-content {
+  display: none;
+}
+
+.tab-content.active {
+  display: block;
 }
 
 /* Arama kutusu stilleri */
@@ -287,6 +337,46 @@ main {
 }
 
 .no-roles {
+  text-align: center;
+  color: #666;
+  font-style: italic;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  border: 2px dashed #dee2e6;
+}
+
+/* Page Information Styles */
+.page-info-item {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.page-info-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6c757d;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.page-info-value {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border-left: 4px solid #0052cc;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.no-page-info {
   text-align: center;
   color: #666;
   font-style: italic;

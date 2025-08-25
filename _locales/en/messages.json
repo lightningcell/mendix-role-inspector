@@ -62,5 +62,33 @@
   "role": {
     "message": "Role",
     "description": "Role word"
+  },
+  "roles": {
+    "message": "Roles",
+    "description": "Roles tab title"
+  },
+  "pages": {
+    "message": "Pages",
+    "description": "Pages tab title"
+  },
+  "pageInfo": {
+    "message": "Page Information",
+    "description": "Page information section title"
+  },
+  "currentPage": {
+    "message": "Current Page",
+    "description": "Current page label"
+  },
+  "module": {
+    "message": "Module",
+    "description": "Module label"
+  },
+  "pageNotFound": {
+    "message": "Page information not found",
+    "description": "Message when page info is not found"
+  },
+  "noPageInfo": {
+    "message": "No page information available",
+    "description": "Message when no page info is available"
   }
 }

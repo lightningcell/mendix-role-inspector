@@ -62,5 +62,33 @@
   "role": {
     "message": "Rol",
     "description": "Rol kelimesi"
+  },
+  "roles": {
+    "message": "Roller",
+    "description": "Roller tab başlığı"
+  },
+  "pages": {
+    "message": "Sayfalar",
+    "description": "Sayfalar tab başlığı"
+  },
+  "pageInfo": {
+    "message": "Sayfa Bilgisi",
+    "description": "Sayfa bilgisi bölüm başlığı"
+  },
+  "currentPage": {
+    "message": "Mevcut Sayfa",
+    "description": "Mevcut sayfa etiketi"
+  },
+  "module": {
+    "message": "Modül",
+    "description": "Modül etiketi"
+  },
+  "pageNotFound": {
+    "message": "Sayfa bilgisi bulunamadı",
+    "description": "Sayfa bilgisi bulunamadığında gösterilen mesaj"
+  },
+  "noPageInfo": {
+    "message": "Sayfa bilgisi mevcut değil",
+    "description": "Sayfa bilgisi olmadığında gösterilen mesaj"
   }
 }

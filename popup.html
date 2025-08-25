@@ -33,14 +33,30 @@
       </div>
 
       <div id="mendix-info" class="hidden">
-        <div class="roles-section">
-          <h3 data-i18n="userRoles">User Roles</h3>
-          <div class="search-container">
-            <input type="text" id="role-search" data-i18n-placeholder="searchRole" placeholder="Search roles..." />
-            <div class="search-icon">🔍</div>
+        <div class="tab-navigation">
+          <button class="tab-button active" data-tab="roles" data-i18n="roles">Roles</button>
+          <button class="tab-button" data-tab="pages" data-i18n="pages">Pages</button>
+        </div>
+
+        <div id="roles-tab" class="tab-content active">
+          <div class="roles-section">
+            <h3 data-i18n="userRoles">User Roles</h3>
+            <div class="search-container">
+              <input type="text" id="role-search" data-i18n-placeholder="searchRole" placeholder="Search roles..." />
+              <div class="search-icon">🔍</div>
+            </div>
+            <div id="roles-container">
+              <!-- Roller buraya dinamik olarak eklenecek -->
+            </div>
           </div>
-          <div id="roles-container">
-            <!-- Roller buraya dinamik olarak eklenecek -->
+        </div>
+
+        <div id="pages-tab" class="tab-content">
+          <div class="pages-section">
+            <h3 data-i18n="pageInfo">Page Information</h3>
+            <div id="page-info-container">
+              <!-- Sayfa bilgisi buraya dinamik olarak eklenecek -->
+            </div>
           </div>
         </div>
       </div>
