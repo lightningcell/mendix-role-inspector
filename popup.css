@@ -317,6 +317,7 @@ footer {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  margin-bottom: 8px;
 }
 
 .refresh-btn:hover {
@@ -327,6 +328,25 @@ footer {
 
 .refresh-btn:active {
   transform: translateY(0);
+}
+
+.developer-credit {
+  text-align: center;
+  font-size: 11px;
+  color: #6c757d;
+  margin-top: 4px;
+}
+
+.developer-credit a {
+  color: #0052cc;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.developer-credit a:hover {
+  color: #2684ff;
+  text-decoration: underline;
 }
 
 /* Responsive design */

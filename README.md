@@ -100,13 +100,6 @@ To add support for a new language:
 2. Reload the extension in `chrome://extensions/`
 3. Test the changes on a Mendix application
 
-### Building for Production
-
-The extension is ready to use as-is. For distribution:
-
-1. Zip the entire folder (excluding `.git` and other development files)
-2. Upload to Chrome Web Store or distribute manually
-
 ## Browser Compatibility
 
 - ✅ Chrome (Manifest V3)
@@ -124,11 +117,3 @@ The extension is ready to use as-is. For distribution:
 ## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Changelog
-
-### v1.0.0
-- Initial release with basic role detection
-- Multi-language support (English/Turkish)
-- Role search and filtering
-- Modern UI design
