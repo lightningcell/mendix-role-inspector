@@ -16,7 +16,6 @@ body {
 
 .container {
   background: white;
-  border-radius: 12px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
   overflow: hidden;
   min-height: 300px;
@@ -144,16 +143,7 @@ main {
   margin-bottom: 12px;
   display: flex;
   align-items: center;
-}
-
-.info-section h3::before {
-  content: "ℹ️";
-  margin-right: 8px;
-}
-
-.roles-section h3::before {
-  content: "👤";
-  margin-right: 8px;
+  gap: 8px;
 }
 
 /* Arama kutusu stilleri */
@@ -272,16 +262,10 @@ main {
   box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4);
 }
 
-.role-tag::before {
-  content: "🔐";
-  font-size: 10px;
-}
-
 /* Arama vurgulaması */
 .role-tag mark {
   background-color: #ffeb3b !important;
   color: #333 !important;
-  padding: 1px 2px;
   border-radius: 2px;
   font-weight: bold;
 }
@@ -354,7 +338,49 @@ footer {
   body {
     width: 350px;
   }
-  
+/* Icon Styles */
+.icon-small {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+}
+
+.icon-medium {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.icon-large {
+  width: 48px;
+  height: 48px;
+  fill: currentColor;
+}
+
+.error-svg {
+  fill: #d73a49;
+}
+
+.search-icon svg {
+  fill: #6c757d;
+  transition: fill 0.3s ease;
+}
+
+#role-search:focus + .search-icon svg {
+  fill: #0052cc;
+}
+
+.refresh-btn svg {
+  fill: white;
+}
+
+.role-tag svg {
+  fill: white;
+  width: 12px;
+  height: 12px;
+}
+
+/* Responsive design */
   .container {
     margin: 0;
   }
