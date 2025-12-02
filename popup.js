@@ -230,7 +230,7 @@ document.addEventListener('DOMContentLoaded', async function() {
         displayText = getHighlightedText(displayText, roleSearch.value.trim().toUpperCase());
       }
       
-      roleTag.innerHTML = lockIcon + ' ' + displayText;
+      roleTag.innerHTML = lockIcon + '<span>' + displayText + '</span>';
       rolesContainer.appendChild(roleTag);
     });
 
